@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liv ayiti - Librairie numérique premium</title>
+    <meta name="description" content="Librairie numérique multilingue avec téléchargement immédiat. Lire pour mieux apprendre.">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#9333EA',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Custom CSS */
+       
+        .clip-feature {
+            clip-path: circle(75% at 50% 50%);
+        }
+        
+        .clip-testimonial {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+        }
+        
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s;
+        }
+        
+        .section-show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width .3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-light antialiased">
+    <!-- Header -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+            <img src="logolivayti.jpeg" width="65px" height="45px" alt="">
+            </a>
+            
+            <!-- Navigation principale -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">Accueil</a>
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">À propos</a>
+                <a href="#" class="nav-link text-primary font-medium">Boutique</a>
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">Blog</a>
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">Témoignages</a>
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">FAQ</a>
+                <a href="#" class="nav-link text-dark hover:text-primary font-medium">Contact</a>
+            </nav>
+            
+            <!-- Utilitaires -->
+            <div class="flex items-center space-x-4">
+                <button class="text-dark hover:text-primary transition">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <div class="relative">
+                    <button class="flex items-center space-x-1 text-dark hover:text-primary transition">
+                        <span class="text-sm">FR</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-24 bg-white shadow-lg rounded-md py-1 hidden">
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100">Français</a>
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100">English</a>
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100">Español</a>
+                    </div>
+                </div>
+                
+                <a href="#" class="text-dark hover:text-primary transition">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="#" class="text-dark hover:text-primary transition relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                </a>
+                
+                <!-- Menu mobile -->
+                <button class="md:hidden text-dark hover:text-primary transition">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative clip-hero bg-gradient-to-r from-primary to-secondary text-white pt-24 pb-32 md:pt-32 md:pb-48 overflow-hidden">
+        <div class="absolute inset-0 bg-black/30 z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1590&q=80')] bg-cover bg-center"></div>
+        
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="max-w-2xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-serif font-bold mb-4 animate-fade-in">Lire pour mieux apprendre</h1>
+                <p class="text-xl md:text-2xl mb-8 animate-fade-in animate-delay-100">Vos livres numériques, en téléchargement immédiat partout dans le monde</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in animate-delay-200">
+                    <a href="#" class="bg-white text-primary hover:bg-gray-100 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">Découvrir la boutique</a>
+                    <a href="#" class="bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">Voir nos nouveautés</a>
+                </div>
+                <div class="mt-8 flex items-center justify-center space-x-2 animate-fade-in animate-delay-300">
+                    <i class="fas fa-lock"></i>
+                    <span class="text-sm">Paiement 100% sécurisé • Livraison instantanée</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="section-hidden bg-light p-8 rounded-xl text-center transition-all duration-500 hover:shadow-lg">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Catalogue varié</h3>
+                    <p class="text-gray-600">Des centaines de livres numériques</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="section-hidden bg-light p-8 rounded-xl text-center transition-all duration-500 hover:shadow-lg delay-100">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-credit-card text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Paiement facile</h3>
+                    <p class="text-gray-600">Visa, Mastercard, MonCash, NatCash, PayPal</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="section-hidden bg-light p-8 rounded-xl text-center transition-all duration-500 hover:shadow-lg delay-200">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Téléchargement instantané</h3>
+                    <p class="text-gray-600">Recevez votre livre en moins de 30 secondes</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="section-hidden bg-light p-8 rounded-xl text-center transition-all duration-500 hover:shadow-lg delay-300">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Protection DRM</h3>
+                    <p class="text-gray-600">Fichiers protégés contre la copie</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-hidden text-3xl md:text-4xl font-serif font-bold mb-4">Nos bestsellers</h2>
+                <p class="section-hidden text-gray-600 max-w-2xl mx-auto">Découvrez les livres les plus populaires parmi nos lecteurs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Book 1 -->
+                <div class="section-hidden book-card bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-75">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded">Nouveauté</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-1">L'art de la simplicité</h3>
+                        <p class="text-gray-600 text-sm mb-3">Par Jane Doe</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary">$19.99</span>
+                            <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Voir ce livre <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="section-hidden book-card bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-100">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">Promo</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-1">Le pouvoir des habitudes</h3>
+                        <p class="text-gray-600 text-sm mb-3">Par John Smith</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary"><span class="line-through text-gray-400 mr-2">$24.99</span> $17.99</span>
+                            <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Voir ce livre <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="section-hidden book-card bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-150">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-1">Le guide du voyageur</h3>
+                        <p class="text-gray-600 text-sm mb-3">Par Alex Johnson</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary">$22.50</span>
+                            <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Voir ce livre <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="section-hidden book-card bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-200">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">Bestseller</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-1">La science du bonheur</h3>
+                        <p class="text-gray-600 text-sm mb-3">Par Maria Garcia</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary">$29.99</span>
+                            <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Voir ce livre <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="section-hidden inline-block bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 delay-300">
+                    Voir tout le catalogue
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-hidden text-3xl md:text-4xl font-serif font-bold mb-4">Ce que disent nos lecteurs</h2>
+                <p class="section-hidden text-gray-600 max-w-2xl mx-auto">Découvrez les témoignages de nos clients satisfaits</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="section-hidden clip-testimonial bg-light p-8 rounded-xl transition-all duration-500 delay-75">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sophie Martin</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"J'ai adoré l'expérience d'achat sur ce site. Le téléchargement était instantané et le livre est de grande qualité. Je recommande vivement!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="section-hidden clip-testimonial bg-light p-8 rounded-xl transition-all duration-500 delay-150">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Thomas Dubois</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"La sélection de livres est impressionnante et les prix sont très compétitifs. Le système de paiement est sécurisé et facile à utiliser."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="section-hidden clip-testimonial bg-light p-8 rounded-xl transition-all duration-500 delay-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Emma Johnson</h4>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Je suis très satisfaite de mon achat. Le livre était exactement comme décrit et le téléchargement a été très rapide. Je reviendrai certainement!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-hidden text-3xl md:text-4xl font-serif font-bold mb-4">À lire sur notre blog</h2>
+                <p class="section-hidden text-gray-600 max-w-2xl mx-auto">Découvrez nos articles sur la lecture, l'apprentissage et bien plus</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="section-hidden bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-75">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-medium">Lecture • 15 juin 2023</span>
+                        <h3 class="font-bold text-xl my-2">Comment développer une habitude de lecture quotidienne</h3>
+                        <p class="text-gray-600 mb-4">Découvrez des techniques efficaces pour intégrer la lecture dans votre routine quotidienne et en faire une habitude durable.</p>
+                        <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Lire l'article <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Article 2 -->
+                <div class="section-hidden bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-150">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-medium">Apprentissage • 2 juillet 2023</span>
+                        <h3 class="font-bold text-xl my-2">Les bienfaits de la lecture numérique sur l'apprentissage</h3>
+                        <p class="text-gray-600 mb-4">Explorez comment les livres numériques peuvent améliorer votre expérience d'apprentissage et vous aider à retenir plus d'informations.</p>
+                        <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Lire l'article <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="section-hidden bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 delay-300">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-primary font-medium">Technologie • 18 juillet 2023</span>
+                        <h3 class="font-bold text-xl my-2">L'avenir des livres numériques et des bibliothèques en ligne</h3>
+                        <p class="text-gray-600 mb-4">Un regard sur les tendances émergentes dans le monde des livres numériques et ce que l'avenir nous réserve.</p>
+                        <a href="#" class="text-sm font-medium text-primary hover:text-primary/80">Lire l'article <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="section-hidden text-3xl md:text-4xl font-serif font-bold mb-4">Rejoignez des milliers de lecteurs satisfaits</h2>
+            <p class="section-hidden text-white/80 max-w-2xl mx-auto mb-8">Commencez votre voyage de lecture aujourd'hui et accédez à notre vaste collection de livres numériques.</p>
+            <a href="#" class="section-hidden inline-block bg-white text-primary hover:bg-gray-100 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 delay-150">
+                Commencez votre lecture aujourd'hui
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">LP</div>
+                        <span class="text-xl font-bold">Liv ayiti</span>
+                    </a>
+                    <p class="text-gray-400">Notre mission est de rendre la connaissance accessible à tous grâce à des livres numériques de qualité.</p>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Boutique</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Moyens de paiement</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                            <i class="fab fa-cc-visa text-2xl text-blue-900"></i>
+                        </div>
+                        <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                            <i class="fab fa-cc-mastercard text-2xl text-red-700"></i>
+                        </div>
+                        <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                            <span class="text-xs font-bold">MonCash</span>
+                        </div>
+                        <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                            <span class="text-xs font-bold">NatCash</span>
+                        </div>
+                        <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                            <i class="fab fa-cc-paypal text-2xl text-blue-700"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Abonnez-vous pour recevoir nos dernières nouveautés et promotions.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l text-dark focus:outline-none w-full">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 px-4 py-2 rounded-r">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Liv ayiti. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Observer pour les animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-show');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const hiddenElements = document.querySelectorAll('.section-hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // Animation Hero avec Anime.js
+        anime.timeline({
+            easing: 'easeOutExpo',
+            duration: 1000
+        })
+        .add({
+            targets: '.animate-fade-in',
+            opacity: [0, 1],
+            delay: anime.stagger(200)
+        });
+
+        // Animation des cartes de livres au hover
+        const bookCards = document.querySelectorAll('.book-card');
+        bookCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                anime({
+                    targets: card,
+                    translateY: -10,
+                    scale: 1.02,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                anime({
+                    targets: card,
+                    translateY: 0,
+                    scale: 1,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+
+        // Animation des features au scroll
+        const features = document.querySelectorAll('.clip-feature');
+        features.forEach((feature, index) => {
+            feature.addEventListener('mouseenter', () => {
+                anime({
+                    targets: feature,
+                    scale: [1, 1.05],
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            feature.addEventListener('mouseleave', () => {
+                anime({
+                    targets: feature,
+                    scale: 1,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
